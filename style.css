@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap');
+
 *{
     box-sizing: border-box;
     padding: 0;
@@ -9,211 +10,266 @@
     --font-heading: 'Fredoka', sans-serif;
     --font-body: 'Nunito', sans-serif;
     --background-header-color: #FFF8E8;
-    --background-main-color:#fffcf4;
+    --background-main-color: #fffcf4;
+    --text-color: #3B2418;
+    --whatsapp-green: #5ebf21;
+}
+
+html{
+    scroll-behavior: smooth;
 }
 
 body{
     font-family: var(--font-body);
     background-color: var(--background-main-color);
-    color: #3B2418;
+    color: var(--text-color);
     min-height: 100vh;
+    overflow-x: hidden;
+}
+
+img{
+    max-width: 100%;
+    display: block;
 }
 
 header{
     display: flex;
+    flex-wrap: wrap;
     background-color: var(--background-header-color);
     align-items: center;
     justify-content: space-between;
-    padding: 0.1rem 1rem;
-    min-height: 12vh;
-    border-bottom: 1px solid #3B2418;
+    gap: 0.75rem 1.5rem;
+    padding: 0.6rem clamp(1rem, 3vw, 2.5rem);
+    border-bottom: 1px solid var(--text-color);
 }
 
 .business-name{
-    height:100%;
-    display:flex;
+    display: flex;
     align-items: center;
-    gap: 2rem;
-    justify-content: space-between;
+    gap: clamp(0.65rem, 2vw, 1.5rem);
+    min-width: 0;
 }
 
 .business-name img{
-    height: clamp(4rem, 12vh, 8rem);
+    height: clamp(44px, 7vw, 76px);
     width: auto;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .business-name h1{
     font-family: var(--font-heading);
-    font-size: 2.5rem;
+    font-size: clamp(1.25rem, 2.8vw, 2.35rem);
+    line-height: 1.15;
 }
 
 nav{
-    display:flex;
+    display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
 }
 
-nav a{
+.nav-phone{
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    white-space: nowrap;
+}
+
+.nav-phone:hover{
+    text-decoration: underline;
+}
+
+.book-btn{
     display: inline-block;
-    padding: 0.5rem 0.75rem;
-    margin-inline: 1rem 2rem;
+    padding: 0.5rem 1.15rem;
     background: orange;
-    color:white;
+    color: white;
     border-radius: 25px;
     text-decoration: none;
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
+    font-weight: 700;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+    white-space: nowrap;
 }
 
-nav a:hover{
+.book-btn:hover{
     background-color: rgb(240, 157, 2);
 }
 
-nav a:active{
+.book-btn:active{
     transform: scale(0.95);
 }
 
 .whatsapp-icon{
-    height:70px;
     position: fixed;
-    display:inline-block;
-    width: auto;
-    bottom:50px;
-    right:30px;
-}
-.whatsapp-icon ion-icon{
-    display: inline-block;
-    background-color: rgb(94, 191, 33);
-    color: white;
-    font-size: 4rem;
-    transform: 0.3s ease;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
-    cursor: pointer;
-    padding: 0.7rem;
-}
-
-.whatsapp-icon:hover{
-    box-shadow: 0 0 12px 2px rgb(94, 191, 33 / 0.6),
-    0 0 32px 8px rgb(94, 191, 33 / 0.35);
-}
-
-.whatsapp-icon:active{
-    translate: scale(0.95);
-}
-
-.hero__section{
-    padding: 4rem;
-    gap:10rem;
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-}
-
-.hero__content{
-    line-height: 2.2rem;
-}
-
-.hero__content h3{
-    font-size: 2rem;
-    margin: 1.5rem 0;
-}
-
-.hero__content p{
-    margin: 1rem 0;
-    font-size: 1.5rem;
-}
-
-.hero__image{
-    padding-left: 20%;
-}
-
-.hero__image img{
-    display:inline-block;
-    height:70vh;
-    width:auto;
-    object-fit: contain;
-    border-radius: 12px;
-    box-shadow: 2px 2px 4px 2px rgba(0,0,0,0.5);
-}
-
-.hero__contact-buttons{
-    margin: 3rem 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-}
-
-.hero__contact-buttons a{
-    padding: 0.5rem 1.2rem;
-    font-size: 2rem;
-    background-color:#5ebf21;
-    border-radius: 20px;
+    background-color: var(--whatsapp-green);
     color: white;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1rem;
-    cursor: pointer;
-    transition: 0.2s ease;
+    text-decoration: none;
+    z-index: 100;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.hero__contact-buttons a:hover{
-    color:rgb(201, 197, 197);
+.whatsapp-icon ion-icon{
+    font-size: 2.1rem;
+    pointer-events: none;
 }
 
-.hero__contact-buttons a:active{
+.whatsapp-icon:hover{
+    box-shadow: 0 0 12px 2px rgba(94, 191, 33, 0.6),
+                0 0 28px 8px rgba(94, 191, 33, 0.35);
+    transform: translateY(-2px);
+}
+
+.whatsapp-icon:active{
     transform: scale(0.95);
 }
 
+.hero__section{
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 4rem);
+    gap: clamp(2rem, 5vw, 5rem);
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+}
+
+.hero__content{
+    min-width: 0;
+}
+
+.hero__content h2{
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.25;
+    margin-bottom: 1.25rem;
+}
+
+.hero__content p{
+    margin: 1rem 0;
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
+    line-height: 1.6;
+}
+
+.hero__image{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+}
+
+.hero__image img{
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 12px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.hero__contact-buttons{
+    margin: 2rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.hero__contact-buttons a{
+    padding: 0.75rem 1.5rem;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    font-weight: 700;
+    background-color: var(--whatsapp-green);
+    border-radius: 20px;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    max-width: 100%;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero__contact-buttons a:hover{
+    background-color: #4ea819;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hero__contact-buttons a:active{
+    transform: scale(0.96);
+}
+
+.address-box{
+    background-color: var(--text-color);
+    color: #FFF8E8;
+    border-radius: 16px;
+    padding: 1rem 1.25rem;
+}
+
 .section{
-    padding: 1rem 4rem;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1rem, 4vw, 4rem);
 }
 
 .section h2{
-    font-size:2rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
 }
 
 .service-card-container{
-    margin: 3rem 0;
-    display:grid;
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+    display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2rem;
+    gap: clamp(1rem, 2vw, 2rem);
 }
 
 .service__card{
-    border-radius: 10px;
-    padding: 0.5rem;
-    display:flex;
+    border-radius: 12px;
+    padding: 1.5rem 1rem;
+    display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: start;
-    border: 1px solid #3B2418;
-    overflow-wrap:anywhere;
-
+    justify-content: flex-start;
+    border: 1px solid var(--text-color);
+    overflow-wrap: break-word;
 }
 
 .service__card p{
     text-align: center;
-    font-size: 1.4rem;
-    font-weight:700;
-    margin-bottom: 1rem;
+    font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    margin-bottom: 0.75rem;
 }
 
 .service__card iconify-icon{
     font-size: 3rem;
-    margin: 1rem 0;
+    margin: 0.5rem 0 1rem;
 }
 
 .service__card .card-description{
     font-size: 1rem;
     font-weight: 400;
-
+    margin-bottom: 0;
 }
 
 .review__container{
-    margin: 3rem 0;
-    display:grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 2rem;
+    margin: clamp(1.5rem, 3vw, 2.5rem) 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
 }
 
 .review{
@@ -221,30 +277,27 @@ nav a:active{
     flex-direction: column;
     align-items: center;
     text-align: center;
-    justify-content: start;
-    gap: 1.5rem;
-    border: 1px solid #3B2418;
+    justify-content: flex-start;
+    gap: 1.25rem;
+    border: 1px solid var(--text-color);
     border-radius: 20px;
-    padding: 1rem;
+    padding: 1.25rem;
 }
 
 .avatar{
-    height: 7rem;
-    width: 7rem;
+    height: 6.5rem;
+    width: 6.5rem;
     object-fit: cover;
     border-radius: 50%;
     object-position: center top;
-    border: 3px solid #3B2418;
+    border: 3px solid var(--text-color);
+    flex-shrink: 0;
 }
 
 blockquote{
     text-align: left;
-    margin:0;
-}
-
-figcaption span{
-    font-weight: bold;
-    margin-right: 0.5rem;
+    margin: 0;
+    line-height: 1.55;
 }
 
 figcaption{
@@ -253,21 +306,103 @@ figcaption{
 }
 
 footer{
-    background:#3B2418;
-    color:#FFF8E8;
-    padding:2rem;
-    display: flex;
-    justify-content: space-between;
+    background: var(--text-color);
+    color: #FFF8E8;
+    padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 4rem);
+    display: grid;
+    grid-template-columns: 1fr minmax(280px, 520px);
     align-items: center;
+    gap: 2rem;
+}
+
+.footer__info{
+    line-height: 1.6;
 }
 
 footer h2{
-    margin-bottom: 2rem;
+    font-family: var(--font-heading);
+    margin-bottom: 1.25rem;
 }
 
-.address-box{
-    background-color: #3B2418;
-    color:#FFF8E8;
-    border-radius: 20px;
-    padding: 1rem;
+.footer__label{
+    margin-top: 1rem;
+}
+
+.footer__info a{
+    color: #FFF8E8;
+    text-decoration: none;
+}
+
+.footer__info a:hover{
+    text-decoration: underline;
+}
+
+.footer__map{
+    width: 100%;
+    height: 260px;
+    border: 0;
+    border-radius: 12px;
+}
+
+@media (max-width: 1024px){
+    .hero__section{
+        grid-template-columns: 1fr;
+    }
+
+    .hero__image img{
+        max-height: 55vh;
+    }
+
+    .service-card-container{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px){
+    footer{
+        grid-template-columns: 1fr;
+    }
+
+    .footer__map{
+        height: 220px;
+    }
+}
+
+@media (max-width: 640px){
+    header{
+        justify-content: center;
+        text-align: center;
+    }
+
+    .business-name{
+        justify-content: center;
+    }
+
+    nav{
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero__contact-buttons{
+        justify-content: center;
+    }
+
+    .service-card-container{
+        grid-template-columns: 1fr;
+    }
+
+    footer{
+        padding-bottom: 5.5rem;
+    }
+
+    .whatsapp-icon{
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+    }
+
+    .whatsapp-icon ion-icon{
+        font-size: 1.8rem;
+    }
 }
