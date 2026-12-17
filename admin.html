@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin – Edit your website</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--g:#123c2e;--y:#f6c445;--line:#d5ddd2;--mut:#56645b}
+body{font:16px/1.5 system-ui,sans-serif;background:#f5f7f2;color:#16201b;padding-bottom:80px}
+.w{max-width:760px;margin:0 auto;padding:0 18px}
+h1{font-size:24px;color:var(--g)}h2{font-size:20px;color:var(--g);margin:0 0 14px}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:24px}
+.top .w{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,textarea,select{width:100%;padding:10px 12px;border:1px solid #b9c4b6;border-radius:8px;font:inherit;background:#fff}
+textarea{min-height:80px}
+button,.b{font:inherit;font-weight:600;padding:10px 18px;border-radius:99px;border:2px solid var(--g);background:var(--g);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+button.o,.b.o{background:#fff;color:var(--g)}button.d{background:#fff;color:#b3261e;border-color:#b3261e}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid #1f5f47;outline-offset:2px}
+.row{display:grid;grid-template-columns:2fr 3fr 1.2fr 60px;gap:8px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.row .act{grid-column:1/-1;display:flex;gap:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin-top:14px}
+.grid div{position:relative}.grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.grid button{position:absolute;right:6px;top:6px;padding:4px 10px;font-size:13px}
+.rv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.hint{color:var(--mut);font-size:14px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--g);color:#fff;padding:12px 22px;border-radius:99px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+#toast.on{opacity:1}#toast.bad{background:#b3261e}
+[hidden]{display:none!important}
+@media(max-width:600px){.row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div id="login" class="w" style="max-width:400px;margin-top:12vh" hidden>
+ <div class="card">
+  <h1>Admin login</h1>
+  <p class="hint">Sign in to edit your website.</p>
+  <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+  <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password">
+  <p style="margin-top:18px"><button id="go">Sign in</button></p>
+ </div>
+</div>
+
+<div id="app" hidden>
+ <div class="top"><div class="w"><h1>Edit your website</h1><span><a class="b o" href="index.html" target="_blank">View site</a> <button class="o" id="out">Sign out</button></span></div></div>
+ <div class="w">
+  <form class="card" id="f"><h2>Business details</h2><div id="fields"></div><p style="margin-top:18px"><button>Save details</button></p></form>
+
+  <div class="card"><h2>Services and prices</h2><div id="svcs"></div><button class="o" id="addS">Add service</button></div>
+
+  <div class="card"><h2>Photos</h2>
+   <input id="file" type="file" accept="image/*" multiple>
+   <p class="hint">Photos are resized automatically. The newest photo appears at the top of the home page.</p>
+   <div class="grid" id="ph"></div></div>
+
+  <div class="card"><h2>Reviews</h2>
+   <label for="rn">Customer name</label><input id="rn">
+   <label for="rt">Review</label><textarea id="rt"></textarea>
+   <label for="rr">Rating</label><select id="rr"><option>5</option><option>4</option><option>3</option></select>
+   <p style="margin:14px 0"><button id="addR">Add review</button></p>
+   <div id="rvs"></div></div>
+ </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sb=supabase.createClient(CFG.url,CFG.key);
+const MAX_PHOTOS=20;
+function say(m,bad){const t=$('#toast');t.textContent=m;t.className='on'+(bad?' bad':'');clearTimeout(t._t);t._t=setTimeout(()=>t.className='',2600)}
+const fail=(e)=>{console.error(e);say(e.message||'Something went wrong. Try again.',true)};
+
+const FIELDS=[['business_name','Business name'],['tagline','Headline'],['about','About you','ta'],['phone','Phone number'],['phone2','Second phone number'],['whatsapp','WhatsApp number (with country code, like 917053421081)'],['address','Address'],['map_query','Map search text (optional; defaults to the address)'],['hours','Timings'],['years_experience','Years of experience','n']];
+
+/* ---------- auth ---------- */
+async function show(){
+ const {data:{session}}=await sb.auth.getSession();
+ $('#login').hidden=!!session;$('#app').hidden=!session;
+ if(session)loadAll();
+}
+$('#go').onclick=async e=>{
+ e.target.disabled=true;
+ const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+ e.target.disabled=false;
+ if(error)return say('Wrong email or password.',true);
+ show();
+};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+$('#out').onclick=async()=>{await sb.auth.signOut();show()};
+
+/* ---------- details ---------- */
+async function loadAll(){loadSettings();loadServices();loadPhotos();loadReviews()}
+async function loadSettings(){
+ const {data}=await sb.from('settings').select('*').eq('id',1).maybeSingle();
+ const s=data||{};
+ $('#fields').innerHTML=FIELDS.map(([k,l,t])=>`<label for="s_${k}">${l}</label>`+(t==='ta'?`<textarea id="s_${k}">${esc(s[k])}</textarea>`:`<input id="s_${k}" ${t==='n'?'type="number" min="0"':''} value="${esc(s[k])}">`)).join('');
+}
+$('#f').onsubmit=async e=>{
+ e.preventDefault();
+ const o={id:1};
+ FIELDS.forEach(([k,,t])=>{const v=$('#s_'+k).value.trim();o[k]=t==='n'?(v===''?null:Number(v)):v});
+ const {error}=await sb.from('settings').upsert(o);
+ error?fail(error):say('Saved');
+};
+
+/* ---------- services ---------- */
+async function loadServices(){
+ const {data=[]}=await sb.from('services').select('*').order('sort_order').order('id');
+ $('#svcs').innerHTML=(data||[]).map(s=>`<div class="row" data-id="${s.id}">
+  <input aria-label="Service name" class="t" value="${esc(s.title)}" placeholder="Service name">
+  <input aria-label="Description" class="d" value="${esc(s.description)}" placeholder="Short description">
+  <input aria-label="Price" class="p" value="${esc(s.price)}" placeholder="Price">
+  <input aria-label="Order" class="o" type="number" value="${s.sort_order??0}" title="Order">
+  <div class="act"><button class="sv">Save service</button><button class="d dl">Delete</button></div></div>`).join('')||'<p class="hint">No services yet.</p>';
+}
+$('#svcs').onclick=async e=>{
+ const row=e.target.closest('.row');if(!row)return;
+ const id=row.dataset.id;
+ if(e.target.classList.contains('sv')){
+  const {error}=await sb.from('services').update({title:row.querySelector('.t').value.trim(),description:row.querySelector('.d').value.trim(),price:row.querySelector('.p').value.trim()||null,sort_order:Number(row.querySelector('.o').value)||0}).eq('id',id);
+  error?fail(error):say('Saved');
+ }
+ if(e.target.classList.contains('dl')&&confirm('Delete this service?')){
+  const {error}=await sb.from('services').delete().eq('id',id);
+  error?fail(error):(say('Deleted'),loadServices());
+ }
+};
+$('#addS').onclick=async()=>{
+ const {error}=await sb.from('services').insert({title:'New service',sort_order:99});
+ error?fail(error):(say('Added. Edit it below.'),loadServices());
+};
+
+/* ---------- photos ---------- */
+async function loadPhotos(){
+ const {data=[]}=await sb.from('photos').select('*').order('created_at',{ascending:false});
+ window._ph=data||[];
+ $('#ph').innerHTML=_ph.map(p=>`<div><img src="${esc(p.url)}" alt="Uploaded photo"><button class="d" data-id="${p.id}">Delete</button></div>`).join('')||'<p class="hint">No photos yet.</p>';
+}
+async function shrink(f){
+ const b=await createImageBitmap(f,{imageOrientation:'from-image'});
+ const r=Math.min(1,1600/Math.max(b.width,b.height));
+ const c=document.createElement('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);
+ c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(ok,'image/jpeg',.82));
+}
+$('#file').onchange=async e=>{
+ const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));
+ let n=0;
+ for(const f of files){
+  if(_ph.length+n>=MAX_PHOTOS){say('Photo limit reached ('+MAX_PHOTOS+'). Delete some first.',true);break}
+  say('Uploading '+(n+1)+' of '+files.length+'…');
+  try{
+   const blob=await shrink(f);
+   const path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+   const up=await sb.storage.from('gallery').upload(path,blob,{contentType:'image/jpeg'});
+   if(up.error)throw up.error;
+   const url=sb.storage.from('gallery').getPublicUrl(path).data.publicUrl;
+   const ins=await sb.from('photos').insert({url,path});
+   if(ins.error)throw ins.error;
+   n++;
+  }catch(err){fail(err);break}
+ }
+ e.target.value='';
+ if(n)say(n+' photo'+(n>1?'s':'')+' uploaded');
+ loadPhotos();
+};
+$('#ph').onclick=async e=>{
+ const id=e.target.dataset.id;if(!id||!confirm('Delete this photo?'))return;
+ const p=_ph.find(x=>x.id==id);
+ await sb.storage.from('gallery').remove([p.path]);
+ const {error}=await sb.from('photos').delete().eq('id',id);
+ error?fail(error):(say('Deleted'),loadPhotos());
+};
+
+/* ---------- reviews ---------- */
+async function loadReviews(){
+ const {data=[]}=await sb.from('reviews').select('*').order('created_at',{ascending:false});
+ $('#rvs').innerHTML=(data||[]).map(r=>`<div class="rv"><div><b>${esc(r.name)}</b> ${'★'.repeat(r.rating)}<br>${esc(r.text)}</div><button class="d" data-id="${r.id}">Delete</button></div>`).join('')||'<p class="hint">No reviews yet.</p>';
+}
+$('#addR').onclick=async()=>{
+ const name=$('#rn').value.trim(),text=$('#rt').value.trim();
+ if(!name||!text)return say('Enter a name and a review.',true);
+ const {error}=await sb.from('reviews').insert({name,text,rating:Number($('#rr').value)});
+ if(error)return fail(error);
+ $('#rn').value=$('#rt').value='';say('Review added');loadReviews();
+};
+$('#rvs').onclick=async e=>{
+ const id=e.target.dataset.id;if(!id||!confirm('Delete this review?'))return;
+ const {error}=await sb.from('reviews').delete().eq('id',id);
+ error?fail(error):(say('Deleted'),loadReviews());
+};
+
+show();
+</script>
+</body>
+</html>
