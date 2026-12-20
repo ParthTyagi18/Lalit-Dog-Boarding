@@ -20,9 +20,6 @@ content:
       - name: address
         label: Address
         type: string
-        list:
-          min: 1
-          max: 2
       - name: gallery
         label: Photos
         type: image
