@@ -245,6 +245,12 @@ nav{
     justify-content: flex-start;
     border: 1px solid var(--text-color);
     overflow-wrap: break-word;
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+.service__card:hover{
+    transform: scale(1.05);
 }
 
 .service__card p{
@@ -263,6 +269,70 @@ nav{
     font-size: 1rem;
     font-weight: 400;
     margin-bottom: 0;
+}
+
+.gallery__container{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(30px, 4vw, 80px);
+    align-items: start;
+    justify-items: center;
+    padding: clamp(20px, 4vw, 40px) 0;
+}
+
+.picture{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding:clamp(5px, 0.5vw, 20px);
+    border: 1px solid var(--text-color);
+    border-radius: 20px;
+}
+
+.frame{
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    background-image: var(--img);
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+}
+
+.frame::before{
+    content: "";
+    position:absolute;
+    inset: 0;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.15);
+}
+
+.pic{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.picture figcaption{
+    margin-top: 0.5rem;
+}
+
+#lightbox{
+    background: transparent;
+
+}
+
+#lightbox::backdrop{
+    background: rgba(0,0,0,0.85);
+}
+
+#lightbox-img{
+    width: 90vw;
+    height: 90vh;
+    border-radius: 20px;
 }
 
 .review__container{
@@ -356,6 +426,10 @@ footer h2{
     .service-card-container{
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    .gallery__container{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 768px){
@@ -389,6 +463,10 @@ footer h2{
 
     .service-card-container{
         grid-template-columns: 1fr;
+    }
+
+    .gallery__container{
+        grid-template-columns: repeat(1, minmax(0, 1fr));
     }
 
     footer{
