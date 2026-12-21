@@ -12,10 +12,12 @@
         <header>
             <div class="business-name">
                 <img src="lib/images/logo.png" alt="Lalit Rajput Dog Boarding logo">
-                <h1>Raj Nagar Extension Dog Boarding <br> Lalit Rajput</h1>
+                <h1 id="main-title">Raj Nagar Extension Dog Boarding <br> Lalit Rajput</h1>
             </div>
-            <nav>
-                <a class="nav-phone" href="tel:+917053421081">📞 +91 7053421081</a>
+            <nav>📞 
+                <div class="phone__container">
+                    <a class="nav-phone" href="tel:+917053421081">+91 7053421081</a>
+                </div>
                 <a class="book-btn" href="#contact">Book Now</a>
             </nav>
         </header>
@@ -26,9 +28,9 @@
                     <p>Every wagging tail deserves a happy place. We provide a safe, caring and comfortable environment where your furry companions receive the attention, affection and care they deserve.</p>
                     <p>Whether you're away for a few hours or several days, your best friend is always in loving hands.</p>
                     <div class="hero__contact-buttons">
-                        <a href="https://wa.me/917053421081" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-whatsapp"></ion-icon>Chat on WhatsApp</a>
+                        <a class="whatsapp" href="https://wa.me/917053421081" target="_blank" rel="noopener noreferrer"><ion-icon name="logo-whatsapp"></ion-icon>Chat on WhatsApp</a>
                     </div>
-                    <p class="address-box"><strong>Address</strong><br>Sihani Gaon, Sadiq Nagar, Chairman Colony, Ghaziabad</p>
+                    <p class="address-box"><strong>Address</strong><br><span class="address">Sihani Gaon, Sadiq Nagar, Chairman Colony, Ghaziabad</span></p>
                 </div>
                 <div class="hero__image"><img src="lib/images/dog-hero.jpg" alt="Happy dog relaxing at Lalit Rajput Dog Boarding"></div>
             </div>
@@ -126,9 +128,9 @@
             <div class="footer__info">
                 <h2>Contact Us</h2>
                 <p><strong>Phone Number</strong></p>
-                <p><a href="tel:+917053421081">+91 7053421081</a></p>
+                <div class="phone__container"><a href="tel:+917053421081">+91 7053421081</a></div>
                 <p class="footer__label"><strong>Address</strong></p>
-                <p>Sihani Gaon, Sadiq Nagar, Chairman Colony, Ghaziabad</p>
+                <p class="address">Sihani Gaon, Sadiq Nagar, Chairman Colony, Ghaziabad</p>
             </div>
             <iframe class="footer__map" src="https://maps.google.com/maps?q=Sihani+Gaon,+Sadiq+Nagar,+Chairman+Colony,+Ghaziabad&t=&z=15&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Map to Lalit Rajput Dog Boarding"></iframe>
         </footer>
@@ -137,7 +139,7 @@
             <img id="lightbox-img" alt="">
         </dialog>
 
-        <a class="whatsapp-icon" href="https://wa.me/917053421081" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><ion-icon name="logo-whatsapp"></ion-icon></a>
+        <a class="whatsapp-icon whatsapp" href="https://wa.me/917053421081" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><ion-icon name="logo-whatsapp"></ion-icon></a>
         <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
         <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
     </body>

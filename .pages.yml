@@ -17,12 +17,12 @@ content:
         list:
           min: 1
           max: 3
+      - name: whatsapp
+        label: Whatsapp Number
+        type: string
       - name: address
         label: Address
         type: string
-        list:
-          min: 1
-          max: 2
       - name: gallery
         label: Photos
         type: image
@@ -39,6 +39,10 @@ content:
     fields:
       - name: name
         label: Customer Name
+        type: string
+
+      - name: dogname
+        label: Dog Name
         type: string
 
       - name: review
