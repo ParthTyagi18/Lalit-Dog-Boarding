@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "name": "Bhagu singh",
+    "dogname": "Tommy",
+    "review": "Tommy was cool as hell",
+    "rating": 10,
+    "cimg": "lib/images/whatsapp.png"
+  },
+  {
+    "name": "Bobby Sharma",
+    "dogname": "Tobby",
+    "review": "Cool",
+    "rating": 6,
+    "cimg": "lib/images/female-1.jpeg"
+  }
+]
